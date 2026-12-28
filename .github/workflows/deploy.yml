@@ -32,7 +32,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build static website
+        env:
+          VITE_BASE_PATH: /mohammed-hamed/
         run: pnpm build:static
+      - name: Add GitHub Pages SPA fallback
+        run: cp dist/public/index.html dist/public/404.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
