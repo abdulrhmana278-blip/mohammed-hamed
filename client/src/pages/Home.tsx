@@ -78,12 +78,12 @@ function AppModal({ open, close }: { open: boolean; close: () => void }) {
 }
 
 export default function Home() {
-  const [selectedGrade, setSelectedGrade] = useState<Grade>("third");
+  const [selectedGrade, setSelectedGrade] = useState<Grade | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [loginOpen, setLoginOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [answer, setAnswer] = useState<number | null>(null);
-  const activeGrade = grades.find((grade) => grade.id === selectedGrade)!;
+  const activeGrade = grades.find((grade) => grade.id === selectedGrade) ?? null;
 
   const chooseGrade = (grade: Grade) => {
     setSelectedGrade(grade);
@@ -123,7 +123,7 @@ export default function Home() {
           <div className="grade-grid">{grades.map((grade) => <button key={grade.id} className={`grade-card grade-${grade.color} ${selectedGrade === grade.id ? "grade-active" : ""}`} type="button" onClick={() => chooseGrade(grade.id)} aria-pressed={selectedGrade === grade.id}>
             <div className="grade-top"><span className="grade-numeral">{grade.numeral}</span><span className="grade-arrow"><ArrowLeft size={17} /></span></div><span className="grade-eyebrow">{grade.eyebrow}</span><h3>{grade.name}</h3><p>{grade.note}</p><span className="grade-select">{selectedGrade === grade.id ? <><Check size={15} /> مسارك الحالي</> : <>اختار الصف <MoveLeft size={15} /></>}</span>
           </button>)}</div>
-          <div className="selected-path"><div className="selected-grade-mark"><GraduationCap size={21} /></div><div className="selected-grade-copy"><span>المسار المختار دلوقتي</span><strong>{activeGrade.name}</strong></div><div className="selected-path-detail">هنرتّب الشرح والتدريب والمراجعة في مسار واحد واضح.</div><button type="button" onClick={() => setLoginOpen(true)}>ادخل على مسارك <ArrowLeft size={16} /></button></div>
+          <div className="selected-path"><div className="selected-grade-mark"><GraduationCap size={21} /></div><div className="selected-grade-copy"><span>المسار المختار دلوقتي</span><strong>{activeGrade ? activeGrade.name : "اختار صفك"}</strong></div><div className="selected-path-detail">هنرتّب الشرح والتدريب والمراجعة في مسار واحد واضح.</div><button type="button" onClick={() => setLoginOpen(true)}>ادخل على مسارك <ArrowLeft size={16} /></button></div>
         </section>
 
         <section className="section features-section" id="features">
